@@ -3,6 +3,7 @@
     featureFlags,
     sampleChatMessages,
     sampleProducts,
+    renderChatView,
     renderDetailView,
     renderListView,
     renderRegisterView,
@@ -162,7 +163,12 @@
           eventMessage: state.eventMessage,
           role: state.role,
           language: state.language,
+        })}
+        ${renderChatView({
+          product: getSelectedProduct(),
           chatMessages: getChatMessages(state.selectedId),
+          role: state.role,
+          language: state.language,
         })}
       </div>
     `);
