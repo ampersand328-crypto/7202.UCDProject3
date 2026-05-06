@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="책상 조명">
+  <rect width="800" height="600" fill="#dfe8df"/>
+  <rect x="0" y="390" width="800" height="210" fill="#f5f0e7"/>
+  <ellipse cx="420" cy="502" rx="210" ry="34" fill="#c8d1c9"/>
+  <path d="M372 455h95l18 76H354z" fill="#2e3b37"/>
+  <rect x="407" y="260" width="33" height="205" rx="16" fill="#287c68"/>
+  <path d="M328 168h205l-40 130H367z" fill="#f0b64a"/>
+  <path d="M368 298h125l-22 42h-82z" fill="#dc6247"/>
+  <circle cx="430" cy="368" r="19" fill="#f7f7f2"/>
+</svg>

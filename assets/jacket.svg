@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="가죽 자켓">
+  <rect width="800" height="600" fill="#efe8df"/>
+  <rect x="0" y="410" width="800" height="190" fill="#f8f6f0"/>
+  <ellipse cx="410" cy="520" rx="210" ry="33" fill="#d7cec5"/>
+  <path d="M324 135h152l82 87 42 256H477l-77-75-77 75H200l42-256z" fill="#2b3230"/>
+  <path d="M324 135l76 268 76-268-53-42h-46z" fill="#3c4743"/>
+  <path d="M242 222l82-87 34 120-92 42zM558 222l-82-87-34 120 92 42z" fill="#1f2523"/>
+  <path d="M386 136h28v280h-28z" fill="#dc6247"/>
+  <circle cx="428" cy="282" r="10" fill="#f7f7f2"/>
+  <circle cx="428" cy="335" r="10" fill="#f7f7f2"/>
+</svg>
