@@ -146,8 +146,36 @@
     },
   ];
 
+  const sampleChatMessages = {
+    "p-1001": [
+      {
+        id: "m-1001-1",
+        role: "buyer",
+        body: "안녕하세요. 오늘 저녁에 신촌역 근처에서 거래 가능할까요?",
+        timeKey: "justNow",
+        i18n: {
+          en: {
+            body: "Hi, would you be available to meet near Sinchon Station this evening?",
+          },
+        },
+      },
+      {
+        id: "m-1001-2",
+        role: "seller",
+        body: "네, 오후 7시 이후면 가능합니다.",
+        timeKey: "justNow",
+        i18n: {
+          en: {
+            body: "Yes, anytime after 7 PM works for me.",
+          },
+        },
+      },
+    ],
+  };
+
   window.TradeDemo = {
     ...(window.TradeDemo || {}),
     sampleProducts,
+    sampleChatMessages,
   };
 })();

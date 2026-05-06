@@ -1,6 +1,7 @@
 (() => {
   const {
     featureFlags,
+    sampleChatMessages,
     sampleProducts,
     renderDetailView,
     renderListView,
@@ -16,6 +17,15 @@
     role: "buyer",
     view: "catalog",
     products: sampleProducts.map((product) => ({ ...product })),
+    chatMessages: Object.fromEntries(
+      Object.entries(sampleChatMessages || {}).map(([productId, messages]) => [
+        productId,
+        messages.map((message) => ({
+          ...message,
+          i18n: message.i18n ? { ...message.i18n } : undefined,
+        })),
+      ]),
+    ),
     selectedId: sampleProducts[0]?.id ?? null,
     favorites: new Set(),
     filters: {
@@ -30,6 +40,10 @@
 
   function getSelectedProduct() {
     return state.products.find((product) => product.id === state.selectedId) ?? null;
+  }
+
+  function getChatMessages(productId) {
+    return state.chatMessages[productId] || [];
   }
 
   function getFilteredProducts() {
@@ -148,6 +162,7 @@
           eventMessage: state.eventMessage,
           role: state.role,
           language: state.language,
+          chatMessages: getChatMessages(state.selectedId),
         })}
       </div>
     `);
@@ -207,6 +222,10 @@
     };
 
     state.products = [product, ...state.products];
+    state.chatMessages = {
+      ...state.chatMessages,
+      [product.id]: [],
+    };
     state.selectedId = product.id;
     state.view = "catalog";
     showEvent(ui("productAdded", state.language));
@@ -215,12 +234,33 @@
   app.addEventListener("submit", (event) => {
     const form = event.target.closest("[data-action='create-product']");
     const descriptionForm = event.target.closest("[data-action='update-description']");
-    if (!form && !descriptionForm) return;
+    const chatForm = event.target.closest("[data-action='send-chat-message']");
+    if (!form && !descriptionForm && !chatForm) return;
 
     event.preventDefault();
 
     if (form) {
       createProduct(form);
+      return;
+    }
+
+    if (chatForm) {
+      const formData = new FormData(chatForm);
+      const id = chatForm.dataset.id;
+      const body = String(formData.get("message") || "").trim();
+      if (!body) return;
+
+      const message = {
+        id: `m-${Date.now()}`,
+        role: state.role,
+        body,
+        timeKey: "justNow",
+      };
+      state.chatMessages = {
+        ...state.chatMessages,
+        [id]: [...getChatMessages(id), message],
+      };
+      showEvent(ui("chatSent", state.language));
       return;
     }
 
