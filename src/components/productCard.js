@@ -12,6 +12,12 @@
           ${isFavorite ? "♥" : "♡"}
         </button>`
       : "";
+    const sellerTypeBadge = featureFlags.sellerTypeFilter && product.sellerType
+      ? `<span class="badge feature-highlight-inline">${escapeHtml(optionLabel("sellerTypes", product.sellerType, language))}</span>`
+      : "";
+    const timingBadge = featureFlags.stayPlanning && product.salePlan?.reserveEarly
+      ? `<span class="badge status-reserved feature-highlight-inline">${escapeHtml(ui("reserveEarly", language))}</span>`
+      : "";
 
     return `
       <article class="product-card ${isSelected ? "is-selected" : ""}">
@@ -25,6 +31,8 @@
             <div class="badge-row">
               <span class="badge ${statusClass(product.status)}">${escapeHtml(optionLabel("statuses", product.status, language))}</span>
               <span class="badge">${escapeHtml(optionLabel("conditions", product.condition, language))}</span>
+              ${sellerTypeBadge}
+              ${timingBadge}
             </div>
             <div class="card-meta">${escapeHtml(productText(product, "neighborhood", language))} · ${escapeHtml(productText(product, "postedAt", language))}</div>
           </div>

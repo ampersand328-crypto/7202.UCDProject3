@@ -1,5 +1,5 @@
 (() => {
-  const { categories, conditions, defaultNewProduct, imageOptions, format } = window.TradeDemo;
+  const { categories, conditions, defaultNewProduct, imageOptions, sellerTypes, format } = window.TradeDemo;
   const { escapeHtml, optionLabel, ui } = format;
 
   function options(values, selected, group, language) {
@@ -49,6 +49,10 @@
             <span>${escapeHtml(ui("condition", language))}</span>
             <select name="condition">${options(conditions, defaultNewProduct.condition, "conditions", language)}</select>
           </label>
+          <label class="field feature-highlight">
+            <span>${escapeHtml(ui("sellerType", language))}</span>
+            <select name="sellerType">${options(sellerTypes, "foreign", "sellerTypes", language)}</select>
+          </label>
           <label class="field field-full">
             <span>${escapeHtml(ui("neighborhood", language))}</span>
             <input name="neighborhood" required value="${escapeHtml(ui("defaultNeighborhood", language))}" />
@@ -57,6 +61,50 @@
             <span>${escapeHtml(ui("description", language))}</span>
             <textarea name="description" required maxlength="220" placeholder="${escapeHtml(ui("descriptionPlaceholder", language))}"></textarea>
           </label>
+          <section class="form-section feature-highlight field-full" aria-label="${escapeHtml(ui("productFacts", language))}">
+            <div>
+              <h3>${escapeHtml(ui("productFacts", language))}</h3>
+              <p>${escapeHtml(ui("productFactsInputHint", language))}</p>
+            </div>
+            <label class="field">
+              <span>${escapeHtml(ui("originCountry", language))}</span>
+              <input name="originCountry" maxlength="42" placeholder="${escapeHtml(ui("originCountryPlaceholder", language))}" />
+            </label>
+            <label class="field">
+              <span>${escapeHtml(ui("originalPrice", language))}</span>
+              <input name="originalPrice" type="number" min="0" step="1000" placeholder="${escapeHtml(ui("pricePlaceholder", language))}" />
+            </label>
+            <label class="field">
+              <span>${escapeHtml(ui("brandModel", language))}</span>
+              <input name="brandModel" maxlength="48" placeholder="${escapeHtml(ui("brandModelPlaceholder", language))}" />
+            </label>
+            <label class="field">
+              <span>${escapeHtml(ui("purchasePeriod", language))}</span>
+              <input name="purchasePeriod" maxlength="32" placeholder="${escapeHtml(ui("purchasePeriodPlaceholder", language))}" />
+            </label>
+            <label class="field field-full">
+              <span>${escapeHtml(ui("productInfoSource", language))}</span>
+              <input name="productInfoSource" maxlength="64" placeholder="${escapeHtml(ui("productInfoSourcePlaceholder", language))}" />
+            </label>
+          </section>
+          <section class="form-section feature-highlight field-full" aria-label="${escapeHtml(ui("saleTiming", language))}">
+            <div>
+              <h3>${escapeHtml(ui("saleTiming", language))}</h3>
+              <p>${escapeHtml(ui("reserveEarlyHint", language))}</p>
+            </div>
+            <label class="field">
+              <span>${escapeHtml(ui("availableFrom", language))}</span>
+              <input name="availableFrom" type="date" />
+            </label>
+            <label class="field">
+              <span>${escapeHtml(ui("sellBy", language))}</span>
+              <input name="sellBy" type="date" />
+            </label>
+            <label class="inline-check field-full">
+              <input name="reserveEarly" type="checkbox" checked />
+              <span>${escapeHtml(ui("reserveEarly", language))}</span>
+            </label>
+          </section>
           <div class="field field-full">
             <span>${escapeHtml(ui("photo", language))}</span>
             <div class="asset-picker">${imagePicker}</div>

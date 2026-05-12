@@ -8,11 +8,13 @@
 
   function formatPrice(price, language = "ko") {
     const amount = Number(price || 0);
+    const usdAmount = Math.round(amount / 1350);
+    const usdText = `$${usdAmount.toLocaleString("en-US")}`;
     if (getLanguage(language) === "en") {
-      return `₩${amount.toLocaleString("en-US")}`;
+      return `₩${amount.toLocaleString("en-US")} · approx. ${usdText}`;
     }
 
-    return `${amount.toLocaleString("ko-KR")}원`;
+    return `${amount.toLocaleString("ko-KR")}원 · 약 ${usdText}`;
   }
 
   function getImage(imageKey) {
