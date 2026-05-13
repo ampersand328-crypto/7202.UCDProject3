@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="원목 의자">
+  <rect width="800" height="600" fill="#e7ece8"/>
+  <rect x="0" y="400" width="800" height="200" fill="#eef1ee"/>
+  <ellipse cx="400" cy="514" rx="230" ry="35" fill="#cbd6cf"/>
+  <rect x="280" y="128" width="240" height="218" rx="28" fill="#c9902f"/>
+  <rect x="312" y="160" width="176" height="142" rx="18" fill="#e0ad57"/>
+  <rect x="255" y="318" width="290" height="72" rx="24" fill="#805813"/>
+  <path d="M290 378h34l-22 136h-34zM478 378h34l22 136h-34z" fill="#5e4218"/>
+  <path d="M326 384h148v34H326z" fill="#6d4a1b"/>
+</svg>

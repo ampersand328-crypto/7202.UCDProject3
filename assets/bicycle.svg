@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="접이식 자전거">
+  <rect width="800" height="600" fill="#e8eef0"/>
+  <rect x="0" y="405" width="800" height="195" fill="#f4f1eb"/>
+  <ellipse cx="400" cy="520" rx="270" ry="36" fill="#ccd4d7"/>
+  <circle cx="260" cy="420" r="92" fill="none" stroke="#27312e" stroke-width="24"/>
+  <circle cx="548" cy="420" r="92" fill="none" stroke="#27312e" stroke-width="24"/>
+  <path d="M260 420l120-142 93 142H260l145-2 57-118 86 120" fill="none" stroke="#287c68" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M377 276h-72M475 248h76l28 48" fill="none" stroke="#27312e" stroke-width="18" stroke-linecap="round"/>
+  <path d="M430 225l32 75" stroke="#dc6247" stroke-width="18" stroke-linecap="round"/>
+  <rect x="346" y="238" width="88" height="20" rx="10" fill="#c9902f"/>
+</svg>
